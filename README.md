@@ -1,73 +1,38 @@
-# React + TypeScript + Vite
+# Responsive Layouts with React, TypeScript, CSS Modules, and Tailwind CSS
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Este repositório demonstra várias técnicas para criar layouts responsivos que se adaptam a diferentes tamanhos de tela (computador, tablet e celular) usando React, TypeScript, CSS Modules e Tailwind CSS.
 
-Currently, two official plugins are available:
+## Conteúdo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+1. [Introdução](#introdução)
+2. [Técnicas](#técnicas)
+   - [CSS Modules com Media Queries](#css-modules-com-media-queries)
+   - [Tailwind CSS](#tailwind-css)
+   - [Abordagem Híbrida (CSS Modules + Tailwind)](#abordagem-híbrida-css-modules--tailwind)
+3. [Exemplos de Código](#exemplos-de-código)
+4. [Como Usar](#como-usar)
+5. [Contribuindo](#contribuindo)
 
-## React Compiler
+## Introdução
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Criar layouts responsivos é essencial para fornecer uma boa experiência do usuário em todos os dispositivos. Neste projeto, exploramos diferentes abordagens para alcançar a responsividade em uma aplicação React com TypeScript.
 
-## Expanding the ESLint configuration
+## Técnicas
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### CSS Modules com Media Queries
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Usamos CSS Modules para estilizar componentes com escopo local e media queries para ajustar o layout em diferentes breakpoints.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Exemplo de CSS Module:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+```css
+.container {
+  width: 100%;
+  padding: 1rem;
+}
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+@media (min-width: 768px) {
+  .container {
+    padding: 2rem;
+  }
+}
